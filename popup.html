@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=380, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <title>SafeChat Shield</title>
+</head>
+<body>
+    <div class="popup">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="shield-icon" aria-hidden="true">
+                    <svg viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 2L3 10V22C3 33.1 10.4 43.4 20 46C29.6 43.4 37 33.1 37 22V10L20 2Z"
+                              fill="#ff3b5c" stroke="#ff3b5c" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M20 7L7 13V22C7 30.8 12.8 39 20 41C27.2 39 33 30.8 33 22V13L20 7Z"
+                              fill="#e0223f"/>
+                        <polyline points="13,23 18,29 28,17" stroke="#fff" stroke-width="3.5"
+                                  stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    </svg>
+                    <div class="shield-pulse"></div>
+                </div>
+                <div class="header-text">
+                    <h1>SafeChat Shield</h1>
+                    <span class="subtitle">Real-time toxicity detection</span>
+                </div>
+            </div>
+            <div class="engine-badge" id="engineBadge">
+                <span class="engine-dot"></span>
+                JS Engine
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <section class="stats-grid" aria-label="Statistics">
+            <div class="stat-card">
+                <span class="stat-value" id="statScanned">0</span>
+                <span class="stat-label">Scanned</span>
+            </div>
+            <div class="stat-card danger">
+                <span class="stat-value" id="statToxic">0</span>
+                <span class="stat-label">Toxic Found</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="statRate">0%</span>
+                <span class="stat-label">Toxicity Rate</span>
+            </div>
+        </section>
+
+                <!-- Controls -->
+        <section class="controls">
+            <button class="toggle-btn active" id="toggleBtn" aria-pressed="true">
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                <span class="toggle-label">Protection Active</span>
+            </button>
+            <!-- NEW: Censorship Toggle -->
+            <button class="toggle-btn active" id="censorBtn" aria-pressed="true">
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                <span class="toggle-label">Censor Words</span>
+            </button>
+        </section>
+        
+        <!-- Action Buttons -->
+        <section class="controls" style="padding-top: 0;">
+            <button class="btn btn-ghost" id="uncensorBtn" title="Reveal/Hide all words on page">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+            <button class="btn btn-ghost" id="rescanBtn" title="Rescan current page">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+            <button class="btn btn-ghost" id="clearBtn" title="Clear all statistics">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+        </section>
+
+        <!-- Sensitivity Slider -->
+        <section class="threshold-section">
+            <div class="threshold-header">
+                <label for="thresholdSlider">Sensitivity</label>
+                <span class="threshold-value" id="thresholdValue">20</span>
+            </div>
+            <input type="range" id="thresholdSlider" min="5" max="100" value="20" step="5">
+            <!-- FIX: Swapped "High" and "Low" so it makes sense to the user -->
+            <div class="threshold-labels">
+                <span>Low</span>
+                <span>High</span>
+            </div>
+        </section>
+
+        <!-- Detected Messages -->
+        <section class="messages-section">
+            <div class="section-header">
+                <h2>Detected Messages</h2>
+                <span class="count-badge" id="msgCount">0</span>
+            </div>
+            <div class="messages-list" id="messagesList">
+                <div class="empty-state" id="emptyState">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <p>No toxic messages detected yet</p>
+                    <span class="empty-hint">Browse pages with comments to start scanning</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-left">
+                <span class="wasm-indicator" id="wasmIndicator">
+                    <span class="status-dot" id="wasmDot"></span>
+                    <span id="wasmLabel">Checking WASM...</span>
+                </span>
+            </div>
+            <span class="footer-version">v1.0.0</span>
+        </footer>
+
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
